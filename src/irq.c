@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 #include "irq.h"
+#include "hw/reg/reg.h"
 
 void irq_handler(void)
 {
@@ -13,7 +14,7 @@ void irq_handler(void)
 
 	submit = 0x10000 | (irq_num < 16 ? 1000 + irq_num : irq_num - 16);
 
-	reg_write(CM3_MBOX1_TX, submit);
+	reg_write(CM3_MBOX0_TX, submit);
 
 	while (1)
 	__asm volatile("wfi");
@@ -74,20 +75,19 @@ void irq_clear(u32 n, u32 status)
 
 static void vpdone(u32 n)
 {
-	reg_write(CM3_MBOX1_TX, 0x100 | n);
 	irq_clear(n, DEC_STATUS_DONE);
 }
 
 static void err(u32 n)
 {
 	irq_clear(n, DEC_STATUS_ERR);
-	reg_write(CM3_MBOX1_TX, n);
+	reg_write(CM3_MBOX0_TX, n);
 }
 
 static void ppdone(u32 n)
 {
 	irq_clear(n, DEC_STATUS_DONE);
-	reg_write(CM3_MBOX1_TX, 0x1000);
+	reg_write(CM3_MBOX0_TX, 0x1000);
 }
 
 /* version 2? */
@@ -176,7 +176,7 @@ irq_unk(133, 11)
 irq_err(134, 11)
 irq_vdone(135, 11)
 
-IRQ(0) IRQ(1) IRQ(2) IRQ(3)
+IRQ(0) IRQ(1) IRQ(2)
 
 IRQ(4) IRQ(5) IRQ(6) IRQ(7)
 IRQ(8) IRQ(9) IRQ(10) IRQ(11)

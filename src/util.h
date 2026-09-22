@@ -6,6 +6,7 @@
 #define BIT(x)	(1 << x)
 
 typedef volatile unsigned int u32;
+typedef volatile unsigned long long u64;
 
 u32 reg_read(u32 *reg);
 void reg_write(u32 *reg, u32 val);

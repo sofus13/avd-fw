@@ -5,6 +5,14 @@
 
 #include "util.h"
 
+#define AVD_MAX_INST	512
+
+#if AVD_VER == 2 || (AVD_VER == 5 && AVD_TIER == 0)
+#define AVD_OP_EXEC_FIFO_MASK	7
+#else
+#define AVD_OP_EXEC_FIFO_MASK	15
+#endif
+
 #define AVD_CAPABILITY_HEVC BIT(0)
 #define AVD_CAPABILITY_H264 BIT(1)
 #define AVD_CAPABILITY_VP9  BIT(2)
@@ -16,6 +24,27 @@ struct avd_config {
     u32 magic;
     u32 codecs;
     u32 _pad[62];
+};
+
+enum avd_codec {
+	AVD_CODEC_HEVC = 0,
+	AVD_CODEC_H264 = 1,
+	AVD_CODEC_VP9 = 2,
+	AVD_CODEC_AV1 = 3
+};
+
+struct avd_segment {
+	u32 num;
+	u32 instructions[AVD_MAX_INST];
+};
+
+struct avd_job {
+	enum avd_codec codec;
+	u32 dest;
+	u32 num;
+	u32 num_submit;
+	u64 iova;
+	u64 insn;
 };
 
 #endif /* __AVD_H__ */

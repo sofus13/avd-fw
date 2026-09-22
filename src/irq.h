@@ -5,8 +5,6 @@
 
 #include "util.h"
 
-#include "hw/reg/reg.h"
-
 #define irq(n) void irq##n(void)
 
 #define irq_unk(n, idx) irq(n) { irq_clear(idx, DEC_STATUS_UNK); }

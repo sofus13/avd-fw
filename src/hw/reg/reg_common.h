@@ -9,6 +9,8 @@
 
 #define SP			0x10012000
 
+#define CM3_SRAM_BASE		0x10000000
+
 #define CM3_NVIC_ISER		REG(0xe000e100)
 
 #define CM3_MBOX_BASE		0x50010000
