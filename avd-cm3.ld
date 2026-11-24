@@ -8,4 +8,5 @@ SECTIONS {
     .text ALIGN(0x100) : { *(.text*)   }
     .data    : { *(.data*)   }
     .rodata  : { *(.rodata*) }
+    .pad ALIGN(8) (READONLY) : { . += 7; BYTE(0); }
 }

@@ -32,12 +32,12 @@ sources = files(['src/avd.c', 'src/config.c', 'src/irq.c', 'src/util.c'])
 ld_scripts = files('avd-cm3.ld')
 
 avd_variants = [
-    { 'name': 'avd-fw-v2-t0', 'version': '2', 'tier': '0', 'pad': '0xc000'},
-    { 'name': 'avd-fw-v3-t0', 'version': '3', 'tier': '0', 'pad': '0x10000'},
-    { 'name': 'avd-fw-v3-t1', 'version': '3', 'tier': '1', 'pad': '0x10000'},
-    { 'name': 'avd-fw-v4-t0', 'version': '4', 'tier': '0', 'pad': '0x12000'},
-    { 'name': 'avd-fw-v5-t0', 'version': '5', 'tier': '0', 'pad': '0x10000'},
-    { 'name': 'avd-fw-v5-t1', 'version': '5', 'tier': '1', 'pad': '0x12000'},
+    { 'name': 'avd-fw-v2-t0', 'version': '2', 'tier': '0' },
+    { 'name': 'avd-fw-v3-t0', 'version': '3', 'tier': '0' },
+    { 'name': 'avd-fw-v3-t1', 'version': '3', 'tier': '1' },
+    { 'name': 'avd-fw-v4-t0', 'version': '4', 'tier': '0' },
+    { 'name': 'avd-fw-v5-t0', 'version': '5', 'tier': '0' },
+    { 'name': 'avd-fw-v5-t1', 'version': '5', 'tier': '1' },
 ]
 
 conf_data = configuration_data()
@@ -78,7 +78,7 @@ foreach var : avd_variants
             output: var['name'] + '.bin',
             build_subdir: 'apple',
             input: e,
-            command: [objcopy, '-O', 'binary',  '--strip-debug', '--pad-to=' + var['pad'], '@INPUT0@', '@OUTPUT0@'],
+            command: [objcopy, '-O', 'binary',  '--strip-debug', '@INPUT0@', '@OUTPUT0@'],
             install: true,
             install_dir: install_dir
         )
@@ -86,7 +86,7 @@ foreach var : avd_variants
         custom_target(
             output: var['name'] + '.bin',
             input: e,
-            command: [objcopy, '-O', 'binary',  '--strip-debug', '--pad-to=' + var['pad'], '@INPUT0@', '@OUTPUT0@'],
+            command: [objcopy, '-O', 'binary',  '--strip-debug', '@INPUT0@', '@OUTPUT0@'],
             install: true,
             install_dir: install_dir
         )
