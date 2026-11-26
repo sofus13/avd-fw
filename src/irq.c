@@ -74,26 +74,26 @@ void irq_clear(u32 n, u32 status)
 
 static void vpdone(u32 n)
 {
-	irq_clear(n, DECODE_STATUS_DONE);
 	reg_write(CM3_MBOX1_TX, 0x100 | n);
+	irq_clear(n, DEC_STATUS_DONE);
 }
 
 static void err(u32 n)
 {
-	irq_clear(n, DECODE_STATUS_ERR);
+	irq_clear(n, DEC_STATUS_ERR);
 	reg_write(CM3_MBOX1_TX, n);
 }
 
 static void ppdone(u32 n)
 {
-	irq_clear(n, DECODE_STATUS_DONE);
+	irq_clear(n, DEC_STATUS_DONE);
 	reg_write(CM3_MBOX1_TX, 0x1000);
 }
 
 /* version 2? */
 void irq38(void)
 {
-	irq_clear(IRQ_SUBMIT, DECODE_STATUS_UNK);
+	irq_clear(IRQ_SUBMIT, DEC_STATUS_UNK);
 }
 
 void irq40(void)
@@ -104,7 +104,7 @@ void irq40(void)
 /* version 3+ */
 void irq62(void)
 {
-	irq_clear(IRQ_SUBMIT, DECODE_STATUS_UNK);
+	irq_clear(IRQ_SUBMIT, DEC_STATUS_UNK);
 }
 
 void irq64(void)

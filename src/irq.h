@@ -9,7 +9,7 @@
 
 #define irq(n) void irq##n(void)
 
-#define irq_unk(n, idx) irq(n) { irq_clear(idx, DECODE_STATUS_UNK); }
+#define irq_unk(n, idx) irq(n) { irq_clear(idx, DEC_STATUS_UNK); }
 #define irq_err(n, idx) irq(n) { err(idx); }
 #define irq_vdone(n, idx) irq(n) { vpdone(idx); }
 
