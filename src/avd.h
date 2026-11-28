@@ -26,6 +26,16 @@ struct avd_config {
     u32 _pad[62];
 };
 
+#define MSG_VAL(t)	((t) & 0xffff)
+#define MSG_STATUS(t)	((t) << 28)
+
+enum status {
+	STS_OK = 1,
+	STS_ERR_DEC = 2,
+	STS_ERR_IRQ = 3,
+	STS_ERR_SYSIRQ = 4,
+};
+
 enum avd_codec {
 	AVD_CODEC_HEVC = 0,
 	AVD_CODEC_H264 = 1,
